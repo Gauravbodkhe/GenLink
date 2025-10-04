@@ -1,0 +1,124 @@
+{
+  "placeholderImages": [
+    {
+      "id": "user-avatar-1",
+      "description": "A smiling senior woman",
+      "imageUrl": "https://picsum.photos/seed/101/100/100",
+      "imageHint": "senior woman"
+    },
+    {
+      "id": "user-avatar-2",
+      "description": "A young man with glasses",
+      "imageUrl": "https://picsum.photos/seed/102/100/100",
+      "imageHint": "young man"
+    },
+    {
+      "id": "tutorial-1",
+      "description": "A smartphone screen showing a video call",
+      "imageUrl": "https://picsum.photos/seed/201/600/400",
+      "imageHint": "video call"
+    },
+    {
+      "id": "tutorial-2",
+      "description": "A person typing on a laptop",
+      "imageUrl": "https://picsum.photos/seed/202/600/400",
+      "imageHint": "laptop typing"
+    },
+    {
+      "id": "tutorial-3",
+      "description": "A tablet device displaying a social media feed",
+      "imageUrl": "https://picsum.photos/seed/203/600/400",
+      "imageHint": "social media"
+    },
+    {
+      "id": "article-senior-1",
+      "description": "Hands of an older person gardening",
+      "imageUrl": "https://picsum.photos/seed/301/600/400",
+      "imageHint": "gardening hands"
+    },
+    {
+      "id": "article-senior-2",
+      "description": "An old photo album with black and white pictures",
+      "imageUrl": "https://picsum.photos/seed/302/600/400",
+      "imageHint": "photo album"
+    },
+    {
+      "id": "article-youth-1",
+      "description": "A person learning to code on a computer",
+      "imageUrl": "https://picsum.photos/seed/401/600/400",
+      "imageHint": "learning code"
+    },
+    {
+      "id": "article-youth-2",
+      "description": "A group of young people volunteering",
+      "imageUrl": "https://picsum.photos/seed/402/600/400",
+      "imageHint": "youth volunteering"
+    },
+    {
+      "id": "project-family-tree",
+      "description": "An old, large tree symbolizing a family tree",
+      "imageUrl": "https://picsum.photos/seed/501/800/600",
+      "imageHint": "large tree"
+    },
+    {
+      "id": "project-storytelling",
+      "description": "An open book with glowing pages",
+      "imageUrl": "https://picsum.photos/seed/502/600/400",
+      "imageHint": "open book"
+    },
+    {
+      "id": "video-1",
+      "description": "An older woman smiling and talking",
+      "imageUrl": "https://picsum.photos/seed/601/600/400",
+      "imageHint": "senior storytelling"
+    },
+    {
+      "id": "video-2",
+      "description": "A person holding a camera",
+      "imageUrl": "https://picsum.photos/seed/602/600/400",
+      "imageHint": "photography workshop"
+    },
+    {
+      "id": "video-3",
+      "description": "A man in a workshop with tools",
+      "imageUrl": "https://picsum.photos/seed/603/600/400",
+      "imageHint": "carpenter workshop"
+    },
+    {
+      "id": "game-1",
+      "description": "Colorful quiz buttons",
+      "imageUrl": "https://picsum.photos/seed/701/600/400",
+      "imageHint": "trivia quiz"
+    },
+    {
+      "id": "game-2",
+      "description": "A classic checkers board",
+      "imageUrl": "https://picsum.photos/seed/702/600/400",
+      "imageHint": "checkers game"
+    },
+    {
+      "id": "game-3",
+      "description": "Jigsaw puzzle pieces coming together",
+      "imageUrl": "https://picsum.photos/seed/703/600/400",
+      "imageHint": "jigsaw puzzle"
+    },
+    {
+      "id": "news-1",
+      "description": "An older person using a tablet computer.",
+      "imageUrl": "https://picsum.photos/seed/801/600/400",
+      "imageHint": "senior tablet"
+    },
+    {
+      "id": "news-2",
+      "description": "A modern apartment building with balconies.",
+      "imageUrl": "https://picsum.photos/seed/802/600/400",
+      "imageHint": "modern housing"
+    },
+    {
+      "id": "news-3",
+      "description": "A community garden with people of all ages.",
+      "imageUrl": "https://picsum.photos/seed/803/600/400",
+      "imageHint": "community garden"
+    }
+  ]
+}
