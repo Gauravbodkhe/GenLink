@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Matching - GenLink</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="profile-styles.css">
+    <link rel="stylesheet" href="matching-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <span class="logo-text">GenLink</span>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="matching.html" class="active">Find Matches</a></li>
+                    <li><a href="chat.html">Messages</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="#" onclick="logout()" class="btn-login">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Matching Section -->
+    <section class="matching-section">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>🤖 AI-Powered Smart Matching</h1>
+                <p>Our intelligent algorithm finds the best matches based on your interests, goals, and compatibility.</p>
+                <button class="btn btn-primary btn-large" onclick="applySmartMatching()">
+                    <span>🤖</span> Find My Best Matches with AI
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="matching-filters">
+                <h2>Filter Matches</h2>
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="filterType">User Type</label>
+                        <select id="filterType" onchange="filterMatches()">
+                            <option value="all">All Users</option>
+                            <option value="senior">Seniors</option>
+                            <option value="youth">Youth</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterInterest">Interest</label>
+                        <select id="filterInterest" onchange="filterMatches()">
+                            <option value="all">All Interests</option>
+                            <option value="technology">Technology</option>
+                            <option value="cooking">Cooking</option>
+                            <option value="gardening">Gardening</option>
+                            <option value="history">History</option>
+                            <option value="arts">Arts & Crafts</option>
+                            <option value="language">Language</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterGoal">Learning Goal</label>
+                        <select id="filterGoal" onchange="filterMatches()">
+                            <option value="all">All Goals</option>
+                            <option value="tech">Learning Tech</option>
+                            <option value="experience">Sharing Experience</option>
+                            <option value="language">Language Exchange</option>
+                            <option value="hobby">Learning a Hobby</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterConnection">Connection Type</label>
+                        <select id="filterConnection" onchange="filterMatches()">
+                            <option value="all">All Types</option>
+                            <option value="mentorship">Mutual Mentorship</option>
+                            <option value="companionship">Emotional Wellbeing</option>
+                            <option value="grandparent">Grandparent-on-Demand</option>
+                            <option value="rural-urban">Rural-Urban Connect</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="filterLocation">Location</label>
+                        <select id="filterLocation" onchange="filterMatches()">
+                            <option value="all">All Locations</option>
+                            <option value="urban">Urban</option>
+                            <option value="rural">Rural</option>
+                            <option value="suburban">Suburban</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matches Grid -->
+            <div id="matchesGrid" class="matches-grid">
+                <!-- Matches will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GenLink</h4>
+                    <p>Two Generations, One Purpose — Learning, Sharing, and Growing Together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="matching.html">Find Matches</a></li>
+                        <li><a href="chat.html">Messages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: hello@intergenconnect.com</li>
+                        <li>Phone: (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="matching.js"></script>
+</body>
+</html>

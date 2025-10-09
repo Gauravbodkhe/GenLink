@@ -1,0 +1,478 @@
+/* Games Section Styles */
+
+.games-hero {
+    background: linear-gradient(135deg, #FF6B9D 0%, #C06C84 50%, #9C27B0 100%);
+    color: white;
+    padding: 4rem 0 3rem;
+    text-align: center;
+}
+
+.games-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.games-hero p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+.games-section {
+    padding: 3rem 0;
+    background: linear-gradient(to bottom, #FFF3E0 0%, #FFFFFF 100%);
+}
+
+.games-categories {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+}
+
+.category-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #FF6B9D;
+    background: white;
+    color: #FF6B9D;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+}
+
+.category-btn.active {
+    background: linear-gradient(135deg, #FF6B9D, #C06C84);
+    color: white;
+    border-color: #C06C84;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.game-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px rgba(255, 107, 157, 0.2);
+    border-color: #FF6B9D;
+}
+
+.game-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.game-card h3 {
+    font-size: 1.5rem;
+    color: #2C3E50;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.game-card p {
+    color: #6C757D;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    color: #6C757D;
+}
+
+.game-card .btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Game Modal */
+.game-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+}
+
+.game-modal.active {
+    display: flex;
+}
+
+.game-modal-content {
+    position: relative;
+    width: 95%;
+    max-width: 900px;
+    height: 90vh;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.game-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 107, 157, 0.9);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.game-close:hover {
+    background: #FF6B9D;
+    transform: rotate(90deg);
+}
+
+.game-container {
+    width: 100%;
+    height: 100%;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* Benefits Section */
+.benefits-section {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.benefit-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.benefit-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.benefit-card h3 {
+    font-size: 1.3rem;
+    color: #2C3E50;
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.benefit-card p {
+    color: #6C757D;
+    line-height: 1.6;
+}
+
+/* Memory Match Game Styles */
+.memory-game {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.memory-game h2 {
+    text-align: center;
+    color: #2C3E50;
+    margin-bottom: 1rem;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: #F8F9FA;
+    border-radius: 12px;
+}
+
+.game-info-item {
+    text-align: center;
+}
+
+.game-info-label {
+    font-size: 0.9rem;
+    color: #6C757D;
+    margin-bottom: 0.25rem;
+}
+
+.game-info-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #FF6B9D;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #FF6B9D, #C06C84);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.memory-card:hover {
+    transform: scale(1.05);
+}
+
+.memory-card.flipped {
+    background: white;
+    border: 3px solid #FF6B9D;
+}
+
+.memory-card.matched {
+    background: linear-gradient(135deg, #66BB6A, #4CAF50);
+    cursor: default;
+}
+
+.memory-card-back {
+    font-size: 2rem;
+    color: white;
+}
+
+.memory-card-front {
+    display: none;
+}
+
+.memory-card.flipped .memory-card-back {
+    display: none;
+}
+
+.memory-card.flipped .memory-card-front {
+    display: block;
+}
+
+.game-controls {
+    text-align: center;
+}
+
+.game-controls .btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+}
+
+/* Word Search Game */
+.word-search-game {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.word-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    justify-content: center;
+}
+
+.word-item {
+    padding: 0.5rem 1rem;
+    background: #F8F9FA;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.word-item.found {
+    background: linear-gradient(135deg, #66BB6A, #4CAF50);
+    color: white;
+    text-decoration: line-through;
+}
+
+.word-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.word-cell {
+    aspect-ratio: 1;
+    background: white;
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.word-cell:hover {
+    background: #FFF3E0;
+    transform: scale(1.1);
+}
+
+.word-cell.selected {
+    background: linear-gradient(135deg, #FF6B9D, #C06C84);
+    color: white;
+    border-color: #FF6B9D;
+}
+
+/* Number Sequence Game */
+.number-game {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.number-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.number-tile {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #42A5F5, #1E88E5);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.number-tile:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(66, 165, 245, 0.4);
+}
+
+.number-tile.empty {
+    background: transparent;
+    border: 2px dashed #E0E0E0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .games-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .games-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .memory-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .word-grid {
+        grid-template-columns: repeat(8, 1fr);
+        gap: 0.25rem;
+    }
+    
+    .word-cell {
+        font-size: 1rem;
+    }
+    
+    .game-modal-content {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+    }
+}
+
+/* Color Blind Mode Support */
+body.color-blind-mode .games-hero {
+    background: linear-gradient(135deg, #0066CC 0%, #004C99 100%);
+}
+
+body.color-blind-mode .category-btn {
+    border-color: #0066CC;
+    color: #0066CC;
+}
+
+body.color-blind-mode .category-btn.active {
+    background: linear-gradient(135deg, #0066CC, #004C99);
+}
+
+body.color-blind-mode .game-card:hover {
+    border-color: #0066CC;
+}
+
+body.color-blind-mode .memory-card {
+    background: linear-gradient(135deg, #0066CC, #004C99);
+}
+
+body.color-blind-mode .memory-card.matched {
+    background: linear-gradient(135deg, #FFB300, #FF8F00);
+}

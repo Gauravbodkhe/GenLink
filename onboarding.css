@@ -1,0 +1,374 @@
+/* Onboarding Wizard Styles */
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.onboarding-container {
+    width: 100%;
+    max-width: 800px;
+    min-height: 600px;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 3rem;
+    position: relative;
+    margin: 2rem;
+}
+
+.onboarding-progress {
+    margin-bottom: 3rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #E0E0E0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4A90E2, #7CB342);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+    width: 20%;
+}
+
+.progress-text {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #6C757D;
+    font-weight: 600;
+}
+
+.onboarding-step {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.onboarding-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-content {
+    text-align: center;
+}
+
+.step-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+}
+
+.step-icon.success {
+    animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.step-content h1 {
+    font-size: 2.5rem;
+    color: #2C3E50;
+    margin-bottom: 1rem;
+}
+
+.step-content h2 {
+    font-size: 2rem;
+    color: #2C3E50;
+    margin-bottom: 1rem;
+}
+
+.step-description {
+    font-size: 1.1rem;
+    color: #6C757D;
+    margin-bottom: 2rem;
+}
+
+.welcome-illustration {
+    margin: 2rem 0;
+}
+
+.btn-large {
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+}
+
+/* Role Selection */
+.role-selection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.role-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border: 3px solid transparent;
+    border-radius: 16px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.role-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    border-color: #4A90E2;
+}
+
+.role-card.selected {
+    border-color: #4A90E2;
+    background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+}
+
+.role-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.role-card h3 {
+    font-size: 1.5rem;
+    color: #2C3E50;
+    margin-bottom: 0.5rem;
+}
+
+.role-card p {
+    color: #6C757D;
+    margin-bottom: 1rem;
+}
+
+.role-benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: left;
+    font-size: 0.9rem;
+    color: #558B2F;
+}
+
+/* Interests Grid */
+.interests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.interest-chip {
+    background: #F8F9FA;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.interest-chip:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.interest-chip.selected {
+    background: linear-gradient(135deg, #4A90E2, #357ABD);
+    color: white;
+    border-color: #4A90E2;
+}
+
+.interest-icon {
+    font-size: 2rem;
+}
+
+/* Goals List */
+.goals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.goal-card {
+    background: #F8F9FA;
+    border: 2px solid #E0E0E0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: left;
+}
+
+.goal-card:hover {
+    transform: translateX(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.goal-card.selected {
+    background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+    border-color: #7CB342;
+}
+
+.goal-icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+.goal-content h3 {
+    font-size: 1.2rem;
+    color: #2C3E50;
+    margin-bottom: 0.25rem;
+}
+
+.goal-content p {
+    font-size: 0.95rem;
+    color: #6C757D;
+}
+
+/* Completion Summary */
+.completion-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.summary-card {
+    background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.summary-icon {
+    font-size: 2.5rem;
+}
+
+.summary-content {
+    text-align: left;
+}
+
+.summary-content h4 {
+    font-size: 1rem;
+    color: #2C3E50;
+    margin-bottom: 0.25rem;
+}
+
+.summary-content p {
+    font-size: 0.9rem;
+    color: #6C757D;
+}
+
+/* Next Steps */
+.next-steps {
+    background: #F8F9FA;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+}
+
+.next-steps h3 {
+    font-size: 1.3rem;
+    color: #2C3E50;
+    margin-bottom: 1rem;
+}
+
+.next-step-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    font-size: 1rem;
+    color: #2C3E50;
+}
+
+.next-step-icon {
+    font-size: 1.5rem;
+}
+
+/* Navigation */
+.onboarding-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #E0E0E0;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: #6C757D;
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-text:hover {
+    color: #2C3E50;
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .onboarding-container {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+        border-radius: 16px;
+    }
+    
+    .step-content h1 {
+        font-size: 2rem;
+    }
+    
+    .step-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .role-selection {
+        grid-template-columns: 1fr;
+    }
+    
+    .interests-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+    
+    .completion-summary {
+        grid-template-columns: 1fr;
+    }
+}

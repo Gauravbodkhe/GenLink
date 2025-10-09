@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenLink - Two Generations, One Purpose</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ui-enhancements.css">
+    <link rel="stylesheet" href="color-blindness.css">
+    <link rel="stylesheet" href="language.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <span class="logo-text">GenLink</span>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active" data-i18n="nav_home">Home</a></li>
+                    <li><a href="features.html" onclick="return checkAuthForLink(event, 'features.html')">Features</a></li>
+                    <li><a href="games.html" onclick="return checkAuthForLink(event, 'games.html')">Games</a></li>
+                    <li><a href="reels.html" onclick="return checkAuthForLink(event, 'reels.html')" data-i18n="nav_story_reels">Story Reels</a></li>
+                    <li><a href="events.html" onclick="return checkAuthForLink(event, 'events.html')" data-i18n="nav_events">Events</a></li>
+                    <li><a href="dashboard.html" onclick="return checkAuthForLink(event, 'dashboard.html')" data-i18n="nav_dashboard">Dashboard</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="nav-language-selector">
+                        <button class="nav-language-btn" onclick="toggleLanguageDropdown()" aria-label="Change language">
+                            <span class="language-icon">🌐</span>
+                            <span class="language-current" id="currentLang">English</span>
+                        </button>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <button class="language-option active" onclick="changeLanguage('en')" data-lang="en">
+                                <span class="lang-flag">🇬🇧</span>
+                                <span>English</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('hi')" data-lang="hi">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>हिंदी (Hindi)</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('mr')" data-lang="mr">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>मराठी (Marathi)</span>
+                            </button>
+                        </div>
+                    </div>
+                    <a href="#" class="btn-login" data-i18n="nav_login">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title" data-i18n="hero_title">Two Generations. One Connection.</h1>
+                <p class="hero-subtitle" data-i18n="hero_subtitle">Genlink bridges youth and elders to share wisdom, learn technology, and grow together.</p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary" onclick="openJoinModal('senior')">
+                        <span class="btn-icon">👴</span>
+                        <span data-i18n="btn_join_senior">Join as a Senior</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="openJoinModal('youth')">
+                        <span class="btn-icon">👨‍🎓</span>
+                        <span data-i18n="btn_join_youth">Join as a Youth</span>
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Active Members</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">1,200+</span>
+                        <span class="stat-label">Connections Made</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label">Satisfaction Rate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <div class="container">
+            <div class="mission-content">
+                <h2>Our Mission</h2>
+                <p>GenLink brings together seniors and young people to share knowledge, skills, and experiences. Seniors offer wisdom, life lessons, and traditional skills, while youth provide digital literacy support and modern technology guidance. Together, we create meaningful friendships that enrich both generations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Wisdom Nudges Section -->
+    <section class="daily-wisdom">
+        <div class="container">
+            <h2 class="section-title">Daily Wisdom Nudges</h2>
+            <p class="section-subtitle">Start your day with inspiring life tips and reflections from our senior community</p>
+            
+            <div class="wisdom-card">
+                <div class="wisdom-icon">🎙️</div>
+                <h3 id="wisdomTitle">Today's Wisdom</h3>
+                <p id="wisdomQuote" class="wisdom-quote">"The best time to plant a tree was 20 years ago. The second best time is now."</p>
+                <p id="wisdomAuthor" class="wisdom-author">— Margaret, 72</p>
+                <div class="wisdom-audio">
+                    <button class="btn btn-primary" onclick="playWisdom()">
+                        <span class="btn-icon">▶️</span>
+                        Listen to 30-sec Audio
+                    </button>
+                </div>
+                <div class="wisdom-navigation">
+                    <button class="btn btn-secondary" onclick="previousWisdom()">← Previous</button>
+                    <button class="btn btn-secondary" onclick="nextWisdom()">Next →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-subtitle">Getting started is easy! Follow these simple steps to begin your journey.</p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">📝</div>
+                    <div class="step-number">Step 1</div>
+                    <h3>Create Your Profile</h3>
+                    <p>Sign up and tell us about yourself, your interests, and what you'd like to learn or teach.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-icon">🔍</div>
+                    <div class="step-number">Step 2</div>
+                    <h3>Get Matched</h3>
+                    <p>Our smart matching system connects you with someone who shares your interests and goals.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-icon">💬</div>
+                    <div class="step-number">Step 3</div>
+                    <h3>Start Connecting</h3>
+                    <p>Chat, schedule video calls, and begin your journey of mutual learning and friendship.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-icon">🌱</div>
+                    <div class="step-number">Step 4</div>
+                    <h3>Grow Together</h3>
+                    <p>Share experiences, learn new skills, and build lasting cross-generational friendships.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Exchange Section -->
+    <section class="skills-exchange">
+        <div class="container">
+            <h2 class="section-title">What We Share</h2>
+            <div class="skills-grid">
+                <div class="skills-column">
+                    <h3>👴 Seniors Share</h3>
+                    <ul class="skills-list">
+                        <li>Life experiences & wisdom</li>
+                        <li>Traditional cooking & recipes</li>
+                        <li>Gardening & crafts</li>
+                        <li>Storytelling & history</li>
+                        <li>Career advice & mentorship</li>
+                        <li>Language & cultural knowledge</li>
+                    </ul>
+                </div>
+                <div class="skills-column">
+                    <h3>👨‍🎓 Youth Share</h3>
+                    <ul class="skills-list">
+                        <li>Smartphone & tablet basics</li>
+                        <li>Social media navigation</li>
+                        <li>Online banking & payments</li>
+                        <li>Video calling setup</li>
+                        <li>Email & messaging apps</li>
+                        <li>Internet safety tips</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Preview Section -->
+    <section class="features-preview">
+        <div class="container">
+            <h2 class="section-title">Discover Our Unique Features</h2>
+            <p class="section-subtitle">Explore 24+ innovative features designed to connect generations meaningfully</p>
+            
+            <div class="features-preview-grid">
+                <div class="feature-category-box">
+                    <div class="category-icon">🤝</div>
+                    <h3>Connection</h3>
+                    <p>4 features including Mentorship Exchange, Grandparent-on-Demand, and Global Connect</p>
+                </div>
+                
+                <div class="feature-category-box">
+                    <div class="category-icon">💚</div>
+                    <h3>Wellness</h3>
+                    <p>4 features for emotional wellbeing, mood tracking, mindfulness, and fitness</p>
+                </div>
+                
+                <div class="feature-category-box">
+                    <div class="category-icon">📚</div>
+                    <h3>Learning</h3>
+                    <p>5 features including Learning Circles, Tech Tutoring, and Language Exchange</p>
+                </div>
+                
+                <div class="feature-category-box">
+                    <div class="category-icon">🎨</div>
+                    <h3>Creative</h3>
+                    <p>5 features for storytelling, projects, memory walls, and arts exchange</p>
+                </div>
+                
+                <div class="feature-category-box">
+                    <div class="category-icon">🌟</div>
+                    <h3>Community</h3>
+                    <p>8 features including events, badges, games, recipes, and book clubs</p>
+                </div>
+                
+                <div class="feature-category-box highlight">
+                    <div class="category-icon">✨</div>
+                    <h3>24+ Total Features</h3>
+                    <p>Explore all our innovative features designed for meaningful connections</p>
+                </div>
+            </div>
+            
+            <div class="features-cta">
+                <a href="features.html" class="btn btn-primary btn-large">
+                    <span>Explore All Features</span>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section id="community" class="community">
+        <div class="container">
+            <h2 class="section-title">Community Stories</h2>
+            <p class="section-subtitle">Real connections, real impact</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-image">👵</div>
+                    <p class="testimonial-text">"I learned how to video call my grandchildren overseas! My young mentor was so patient and kind. Now I can see my family anytime."</p>
+                    <p class="testimonial-author">— Margaret, 72</p>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-image">👨‍🎓</div>
+                    <p class="testimonial-text">"Mr. Robert taught me woodworking and shared amazing stories from his career. I gained a mentor and a friend. This experience changed my perspective on life."</p>
+                    <p class="testimonial-author">— Alex, 19</p>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-image">👴</div>
+                    <p class="testimonial-text">"I was afraid of technology, but now I can order groceries online and pay my bills digitally. My mentor made it so simple!"</p>
+                    <p class="testimonial-author">— James, 68</p>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-image">👩‍🎓</div>
+                    <p class="testimonial-text">"Mrs. Chen taught me traditional Chinese cooking and calligraphy. I've learned so much about culture and patience. It's been wonderful!"</p>
+                    <p class="testimonial-author">— Sarah, 22</p>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <h2>About GenLink</h2>
+                <p>We believe that every generation has something valuable to offer. GenLink was founded on the principle that meaningful connections between seniors and youth can transform lives, combat loneliness, and create a more compassionate society.</p>
+                <p>Our platform is designed with accessibility in mind, ensuring that everyone—regardless of age or technical ability—can participate and benefit from these enriching relationships.</p>
+                <div class="about-values">
+                    <div class="value-item">
+                        <span class="value-icon">❤️</span>
+                        <h4>Compassion</h4>
+                        <p>Building connections with empathy and respect</p>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-icon">🤝</span>
+                        <h4>Community</h4>
+                        <p>Creating a supportive network for all</p>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-icon">📚</span>
+                        <h4>Learning</h4>
+                        <p>Sharing knowledge across generations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Make a Connection?</h2>
+            <p>Join our growing community today and start your journey of mutual learning and friendship.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="openJoinModal('senior')">Join as a Senior</button>
+                <button class="btn btn-secondary" onclick="openJoinModal('youth')">Join as a Youth</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GenLink</h4>
+                    <p>Two Generations, One Purpose — Learning, Sharing, and Growing Together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#community">Community</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: hello@intergenconnect.com</li>
+                        <li>Phone: (555) 123-4567</li>
+                        <li>Support: support@intergenconnect.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenLink. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Join Modal -->
+    <div id="joinModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 id="modalTitle">Join GenLink</h2>
+            <form id="joinForm" class="join-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interests">Your Interests (comma separated)</label>
+                    <textarea id="interests" name="interests" rows="3" placeholder="e.g., Cooking, Technology, Gardening, History"></textarea>
+                </div>
+                
+                <div class="form-group" id="seniorSkillsGroup" style="display: none;">
+                    <label for="seniorSkills">Skills You'd Like to Share</label>
+                    <textarea id="seniorSkills" name="seniorSkills" rows="3" placeholder="e.g., Traditional cooking, Storytelling, Career advice"></textarea>
+                </div>
+                
+                <div class="form-group" id="youthSkillsGroup" style="display: none;">
+                    <label for="youthSkills">Tech Skills You Can Help With</label>
+                    <textarea id="youthSkills" name="youthSkills" rows="3" placeholder="e.g., Smartphone basics, Social media, Video calling"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bio">Tell Us About Yourself</label>
+                    <textarea id="bio" name="bio" rows="4" placeholder="Share a bit about yourself and what you hope to gain from this experience"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Create Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>Welcome Back!</h2>
+            <form id="loginForm" class="join-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" name="loginEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" name="loginPassword" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+                <p class="form-footer">Don't have an account? <a href="#" onclick="closeModal('loginModal'); openJoinModal('youth')">Sign up here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="dark-mode.js"></script>
+    <script src="color-blindness.js"></script>
+    <script src="translations.js"></script>
+</body>
+</html>

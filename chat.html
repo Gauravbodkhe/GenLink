@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - GenLink</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="profile-styles.css">
+    <link rel="stylesheet" href="chat-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <span class="logo-text">GenLink</span>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="matching.html">Find Matches</a></li>
+                    <li><a href="chat.html" class="active">Messages</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <li><a href="#" onclick="logout()" class="btn-login">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Chat Section -->
+    <section class="chat-section">
+        <div class="container">
+            <div class="chat-container">
+                <!-- Chat Sidebar -->
+                <div class="chat-sidebar">
+                    <div class="chat-list-header">
+                        <h2>Messages</h2>
+                    </div>
+                    <ul class="chat-list" id="chatList">
+                        <!-- Chat list items will be loaded here -->
+                    </ul>
+                </div>
+
+                <!-- Chat Main Area -->
+                <div class="chat-main">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-header-info">
+                            <div class="chat-header-avatar" id="chatHeaderAvatar">👤</div>
+                            <div class="chat-header-details">
+                                <h2 id="chatHeaderName">Select a conversation</h2>
+                                <p id="chatHeaderStatus"></p>
+                            </div>
+                        </div>
+                        <div class="chat-header-actions">
+                            <button class="chat-action-btn" title="Voice Call">📞</button>
+                            <button class="chat-action-btn" title="Video Call">📹</button>
+                            <button class="chat-action-btn" title="More Options">⋮</button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-empty-state">
+                            <div class="chat-empty-state-icon">💬</div>
+                            <h3>No Conversation Selected</h3>
+                            <p>Select a conversation from the list to start messaging</p>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator -->
+                    <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                        <div class="typing-avatar" id="typingAvatar">👵</div>
+                        <div class="typing-text">
+                            <span id="typingName">Margaret</span> is typing
+                            <div class="typing-dots">
+                                <span class="typing-dot"></span>
+                                <span class="typing-dot"></span>
+                                <span class="typing-dot"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input Container -->
+                    <div class="chat-input-container" id="chatInputContainer" style="display: none;">
+                        <form class="chat-input-form" id="chatInputForm">
+                            <button type="button" class="chat-attachment-btn" title="Attach File">📎</button>
+                            <button type="button" class="chat-emoji-btn" title="Add Emoji">😊</button>
+                            <input 
+                                type="text" 
+                                class="chat-input" 
+                                id="messageInput" 
+                                placeholder="Type your message here..."
+                                autocomplete="off"
+                            >
+                            <button type="button" class="voice-message-btn" title="Voice Message" onclick="toggleVoiceMessage()">🎤</button>
+                            <button type="submit" class="chat-send-btn">
+                                <span class="send-icon">📤</span>
+                                <span class="send-text">Send</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GenLink</h4>
+                    <p>Two Generations, One Purpose — Learning, Sharing, and Growing Together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="matching.html">Find Matches</a></li>
+                        <li><a href="chat.html">Messages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: hello@intergenconnect.com</li>
+                        <li>Phone: (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="chat.js"></script>
+</body>
+</html>

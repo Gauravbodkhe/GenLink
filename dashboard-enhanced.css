@@ -1,0 +1,468 @@
+/* Enhanced Dashboard Styles */
+
+/* Skill Tree Dashboard */
+.skill-tree-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 2rem;
+    border-radius: 16px;
+    color: white;
+    margin-bottom: 2rem;
+}
+
+.skill-tree-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.skill-tree-header h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.skill-tree-header p {
+    opacity: 0.9;
+}
+
+.skill-tree-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.skill-node {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.skill-node:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.skill-node.unlocked {
+    background: rgba(76, 175, 80, 0.3);
+    border-color: #4CAF50;
+}
+
+.skill-node.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.skill-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.skill-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.skill-progress {
+    margin-top: 1rem;
+}
+
+.skill-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.skill-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.skill-level {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    opacity: 0.9;
+}
+
+/* Kindness Badges */
+.badges-section {
+    background: linear-gradient(135deg, #FFA726 0%, #FF7043 100%);
+    padding: 2rem;
+    border-radius: 16px;
+    color: white;
+    margin-bottom: 2rem;
+}
+
+.badges-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.badges-header h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.5rem;
+}
+
+.badge-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.badge-card:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.badge-card.earned {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #FFD700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+.badge-card.locked {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.badge-icon {
+    font-size: 3.5rem;
+    margin-bottom: 0.75rem;
+    display: block;
+    filter: grayscale(100%);
+}
+
+.badge-card.earned .badge-icon {
+    filter: grayscale(0%);
+    animation: badgePulse 2s infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.badge-name {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.badge-description {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.badge-progress {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* Mood Check-in Widget */
+.mood-checkin-widget {
+    background: linear-gradient(135deg, #FF6B9D 0%, #C06C84 100%);
+    padding: 2rem;
+    border-radius: 16px;
+    color: white;
+    margin-bottom: 2rem;
+}
+
+.mood-checkin-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.mood-checkin-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.mood-options {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.mood-option {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mood-option:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.mood-option.selected {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: white;
+    transform: scale(1.15);
+}
+
+.mood-emoji {
+    font-size: 2.5rem;
+}
+
+.mood-label {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    font-weight: 600;
+}
+
+.mood-message {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-size: 0.95rem;
+}
+
+/* Global Connect Mode */
+.global-connect-section {
+    background: linear-gradient(135deg, #00BCD4 0%, #0097A7 100%);
+    padding: 2rem;
+    border-radius: 16px;
+    color: white;
+    margin-bottom: 2rem;
+}
+
+.global-connect-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.global-connect-header h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.countries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.country-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.country-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.country-flag {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+}
+
+.country-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.country-users {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Learning Circles */
+.learning-circles-section {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.learning-circles-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.learning-circles-header h2 {
+    font-size: 2rem;
+    color: #2C3E50;
+    margin-bottom: 0.5rem;
+}
+
+.circles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.circle-card {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.circle-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    border-color: #4A90E2;
+}
+
+.circle-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.circle-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #2C3E50;
+    margin-bottom: 0.5rem;
+}
+
+.circle-description {
+    font-size: 0.95rem;
+    color: #6C757D;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.circle-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #6C757D;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.circle-members {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.circle-schedule {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Voice Message Feature */
+.voice-message-widget {
+    background: linear-gradient(135deg, #8E44AD 0%, #9B59B6 100%);
+    padding: 2rem;
+    border-radius: 16px;
+    color: white;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.voice-message-widget h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+
+.voice-record-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 3px solid white;
+    color: white;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.voice-record-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.voice-record-btn.recording {
+    animation: recordPulse 1s infinite;
+    background: #E74C3C;
+    border-color: #E74C3C;
+}
+
+@keyframes recordPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 20px rgba(231, 76, 60, 0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .skill-tree-grid,
+    .badges-grid,
+    .countries-grid,
+    .circles-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+    
+    .mood-options {
+        gap: 0.5rem;
+    }
+    
+    .mood-option {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .mood-emoji {
+        font-size: 2rem;
+    }
+}

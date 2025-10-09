@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - GenLink</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="profile-styles.css">
+    <link rel="stylesheet" href="matching-styles.css">
+    <link rel="stylesheet" href="dashboard-enhanced.css">
+    <link rel="stylesheet" href="color-blindness.css">
+    <link rel="stylesheet" href="language.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <span class="logo-text">GenLink</span>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="dashboard.html" class="active" data-i18n="nav_dashboard">Dashboard</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="reels.html" data-i18n="nav_story_reels">Story Reels</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="nav-language-selector">
+                        <button class="nav-language-btn" onclick="toggleLanguageDropdown()" aria-label="Change language">
+                            <span class="language-icon">🌐</span>
+                            <span class="language-current" id="currentLang">English</span>
+                        </button>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <button class="language-option active" onclick="changeLanguage('en')" data-lang="en">
+                                <span class="lang-flag">🇬🇧</span>
+                                <span>English</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('hi')" data-lang="hi">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>हिंदी (Hindi)</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('mr')" data-lang="mr">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>मराठी (Marathi)</span>
+                            </button>
+                        </div>
+                    </div>
+                    <a href="#" onclick="logout()" class="btn-login" data-i18n="nav_logout">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard-section">
+        <div class="container">
+            <!-- Personalized Welcome Header -->
+            <div class="dashboard-header personalized">
+                <div class="welcome-content">
+                    <h1 id="personalizedWelcome">Welcome to Your Dashboard</h1>
+                    <p id="personalizedSubtitle">Manage your connections and explore new opportunities to learn and share.</p>
+                </div>
+                <div class="profile-quick-view" id="profileQuickView">
+                    <!-- Profile summary will load here -->
+                </div>
+            </div>
+
+            <!-- AI Smart Matching Section -->
+            <div class="ai-matching-section">
+                <div class="ai-matching-header">
+                    <h2>🤖 AI Smart Matches For You</h2>
+                    <p>Based on your profile, interests, and goals - Powered by intelligent matching</p>
+                    <button class="btn btn-primary btn-large" onclick="refreshAIMatches()">
+                        <span>🔄</span> Refresh Matches
+                    </button>
+                </div>
+                <div class="ai-matches-grid" id="aiMatchesGrid">
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <p>Finding your perfect matches...</p>
+                    </div>
+                </div>
+                <div class="view-all-matches">
+                    <a href="matching.html" class="btn btn-secondary btn-large">
+                        View All Matches →
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mood Check-in Widget -->
+            <div class="mood-checkin-widget">
+                <div class="mood-checkin-header">
+                    <h2>🌤️ How are you feeling today?</h2>
+                    <p>Share your mood to connect with caring community members</p>
+                </div>
+                <div class="mood-options">
+                    <div class="mood-option" onclick="selectMood('amazing')">
+                        <span class="mood-emoji">😄</span>
+                        <span class="mood-label">Amazing</span>
+                    </div>
+                    <div class="mood-option" onclick="selectMood('good')">
+                        <span class="mood-emoji">😊</span>
+                        <span class="mood-label">Good</span>
+                    </div>
+                    <div class="mood-option" onclick="selectMood('okay')">
+                        <span class="mood-emoji">😐</span>
+                        <span class="mood-label">Okay</span>
+                    </div>
+                    <div class="mood-option" onclick="selectMood('sad')">
+                        <span class="mood-emoji">😔</span>
+                        <span class="mood-label">Sad</span>
+                    </div>
+                    <div class="mood-option" onclick="selectMood('lonely')">
+                        <span class="mood-emoji">😢</span>
+                        <span class="mood-label">Lonely</span>
+                    </div>
+                </div>
+                <div class="mood-message" id="moodMessage" style="display: none;"></div>
+            </div>
+
+            <!-- Skill Tree Dashboard -->
+            <div class="skill-tree-section">
+                <div class="skill-tree-header">
+                    <h2>🌱 Your Skill Tree</h2>
+                    <p>Track your learning journey and skills you've shared</p>
+                </div>
+                <div class="skill-tree-grid" id="skillTreeGrid">
+                    <!-- Skills will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Kindness Badges -->
+            <div class="badges-section">
+                <div class="badges-header">
+                    <h2>🕊️ Kindness Badges</h2>
+                    <p>Earn badges for helping others and spreading positivity</p>
+                </div>
+                <div class="badges-grid" id="badgesGrid">
+                    <!-- Badges will be loaded here -->
+                </div>
+            </div>
+
+            <!-- All Features Dashboard -->
+            <div class="profile-card" style="margin-top: 2rem;">
+                <h2>🌟 Explore All Features</h2>
+                <p style="color: var(--text-light); margin-bottom: 2rem;">Discover everything GenLink has to offer</p>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card" onclick="window.location.href='games.html'">
+                        <div class="dashboard-card-icon">🎮</div>
+                        <h3>Brain Games</h3>
+                        <p>Play fun games to keep your mind sharp and active.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">Play Games</button>
+                    </div>
+
+                    <div class="dashboard-card" onclick="window.location.href='reels.html'">
+                        <div class="dashboard-card-icon">🪞</div>
+                        <h3>Story Reels</h3>
+                        <p>Watch short video clips of seniors sharing memories and wisdom.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">Watch Reels</button>
+                    </div>
+
+                    <div class="dashboard-card" onclick="window.location.href='events.html'">
+                        <div class="dashboard-card-icon">📆</div>
+                        <h3>Events Calendar</h3>
+                        <p>Join storytelling nights, workshops, and community gatherings.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">Browse Events</button>
+                    </div>
+
+                    <div class="dashboard-card" onclick="window.location.href='memory-wall.html'">
+                        <div class="dashboard-card-icon">📸</div>
+                        <h3>Memory Wall</h3>
+                        <p>View and share photos of activities done together.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">View Memories</button>
+                    </div>
+
+                    <div class="dashboard-card" onclick="window.location.href='stories.html'">
+                        <div class="dashboard-card-icon">📚</div>
+                        <h3>Story Hub</h3>
+                        <p>Read and share cultural stories and life experiences.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">Browse Stories</button>
+                    </div>
+
+                    <div class="dashboard-card" onclick="window.location.href='projects.html'">
+                        <div class="dashboard-card-icon">🎨</div>
+                        <h3>Projects</h3>
+                        <p>Collaborate on community projects and creative works.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">View Projects</button>
+                    </div>
+
+                    <div class="dashboard-card" onclick="window.location.href='matching.html'">
+                        <div class="dashboard-card-icon">🔍</div>
+                        <h3>Find Matches</h3>
+                        <p>Discover people who share your interests and connect.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">Explore Now</button>
+                    </div>
+
+                    <div class="dashboard-card" onclick="window.location.href='chat.html'">
+                        <div class="dashboard-card-icon">💬</div>
+                        <h3>Messages</h3>
+                        <p>Chat with your connections and schedule video calls.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">View Messages</button>
+                    </div>
+
+                    <div class="dashboard-card" onclick="window.location.href='profile.html'">
+                        <div class="dashboard-card-icon">👤</div>
+                        <h3>My Profile</h3>
+                        <p>Update your information, interests, and skills.</p>
+                        <button class="btn btn-primary" style="margin-top: 1rem;">Edit Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="profile-card" style="margin-top: 2rem;">
+                <h2>Your Activity Overview</h2>
+                <div class="activity-stats">
+                    <div class="stat-box">
+                        <span class="stat-icon">🤝</span>
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Active Connections</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-icon">💬</span>
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Messages Exchanged</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-icon">📚</span>
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Skills Shared</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-number">5.0</span>
+                        <span class="stat-label">Average Rating</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="profile-card" style="margin-top: 2rem;">
+                <h2>Recent Activity</h2>
+                <div id="recentActivity">
+                    <p style="color: var(--text-light); text-align: center; padding: 2rem;">
+                        No recent activity yet. Start by finding matches and connecting with others!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Global Connect Mode -->
+            <div class="global-connect-section">
+                <div class="global-connect-header">
+                    <h2>🌐 Global Connect Mode</h2>
+                    <p>Connect with users worldwide to share traditions and languages</p>
+                </div>
+                <div class="countries-grid" id="countriesGrid">
+                    <!-- Countries will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Learning Circles -->
+            <div class="learning-circles-section">
+                <div class="learning-circles-header">
+                    <h2>🎓 Learning Circles</h2>
+                    <p>Join group-based sessions for specific topics</p>
+                </div>
+                <div class="circles-grid" id="circlesGrid">
+                    <!-- Learning circles will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Voice Message Widget -->
+            <div class="voice-message-widget">
+                <h2>💬 Voice Message Chat</h2>
+                <p style="margin-bottom: 1.5rem;">Record audio messages instead of typing</p>
+                <button class="voice-record-btn" id="voiceRecordBtn" onclick="toggleVoiceRecording()">
+                    🎤
+                </button>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">Click to start recording</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GenLink</h4>
+                    <p>Two Generations, One Purpose — Learning, Sharing, and Growing Together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="matching.html">Find Matches</a></li>
+                        <li><a href="chat.html">Messages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: hello@intergenconnect.com</li>
+                        <li>Phone: (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="matching.js"></script>
+    <script src="dashboard-ai.js"></script>
+    <script src="dashboard-enhanced.js"></script>
+    <script src="dark-mode.js"></script>
+    <script src="color-blindness.js"></script>
+    <script src="translations.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Wall - GenLink</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="memory-wall.css">
+    <link rel="stylesheet" href="color-blindness.css">
+    <link rel="stylesheet" href="language.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <span class="logo-text">GenLink</span>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="reels.html" data-i18n="nav_story_reels">Story Reels</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="memory-wall.html" class="active" data-i18n="nav_memory_wall">Memory Wall</a></li>
+                    <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="nav-language-selector">
+                        <button class="nav-language-btn" onclick="toggleLanguageDropdown()" aria-label="Change language">
+                            <span class="language-icon">🌐</span>
+                            <span class="language-current" id="currentLang">English</span>
+                        </button>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <button class="language-option active" onclick="changeLanguage('en')" data-lang="en">
+                                <span class="lang-flag">🇬🇧</span>
+                                <span>English</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('hi')" data-lang="hi">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>हिंदी (Hindi)</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('mr')" data-lang="mr">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>मराठी (Marathi)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="memory-hero">
+        <div class="container">
+            <h1>📸 Memory Wall</h1>
+            <p>A shared gallery of activities, projects, and moments created together</p>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="memory-filters-section">
+        <div class="container">
+            <div class="filters-wrapper">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">All Memories</button>
+                    <button class="filter-btn" data-filter="activities">Activities</button>
+                    <button class="filter-btn" data-filter="projects">Projects</button>
+                    <button class="filter-btn" data-filter="celebrations">Celebrations</button>
+                    <button class="filter-btn" data-filter="learning">Learning</button>
+                </div>
+                <button class="btn btn-primary" onclick="openUploadModal()">
+                    <span>📷</span> Share Memory
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Grid -->
+    <section class="memory-grid-section">
+        <div class="container">
+            <div class="memory-grid" id="memoryGrid">
+                <!-- Memories will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Memory Detail Modal -->
+    <div id="memoryModal" class="memory-modal">
+        <div class="memory-modal-content">
+            <button class="memory-close" onclick="closeMemoryModal()">&times;</button>
+            <div class="memory-navigation">
+                <button class="memory-nav-btn prev" onclick="navigateMemory(-1)">❮</button>
+                <button class="memory-nav-btn next" onclick="navigateMemory(1)">❯</button>
+            </div>
+            <div class="memory-detail">
+                <div class="memory-image-container" id="memoryImageContainer">
+                    <!-- Image will be inserted here -->
+                </div>
+                <div class="memory-info-panel">
+                    <div class="memory-header">
+                        <div class="memory-author-info">
+                            <div class="memory-author-avatar" id="memoryAuthorAvatar"></div>
+                            <div>
+                                <h3 id="memoryAuthorName"></h3>
+                                <p id="memoryDate"></p>
+                            </div>
+                        </div>
+                        <span class="memory-category-badge" id="memoryCategoryBadge"></span>
+                    </div>
+                    <h2 id="memoryTitle"></h2>
+                    <p id="memoryDescription"></p>
+                    <div class="memory-actions">
+                        <button class="memory-action-btn" onclick="likeMemory()">
+                            <span class="icon">❤️</span>
+                            <span id="memoryLikes">0</span>
+                        </button>
+                        <button class="memory-action-btn" onclick="commentMemory()">
+                            <span class="icon">💬</span>
+                            <span id="memoryComments">0</span>
+                        </button>
+                        <button class="memory-action-btn" onclick="shareMemory()">
+                            <span class="icon">📤</span>
+                            Share
+                        </button>
+                    </div>
+                    <div class="memory-comments-section" id="memoryCommentsSection">
+                        <!-- Comments will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeUploadModal()">&times;</span>
+            <h2>Share a Memory</h2>
+            <form id="uploadMemoryForm" class="upload-form">
+                <div class="form-group">
+                    <label for="memoryTitle">Title</label>
+                    <input type="text" id="memoryTitleInput" required placeholder="Give your memory a title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="memoryCategory">Category</label>
+                    <select id="memoryCategory" required>
+                        <option value="activities">Activities Together</option>
+                        <option value="projects">Project Milestone</option>
+                        <option value="celebrations">Celebration</option>
+                        <option value="learning">Learning Moment</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="memoryDescriptionInput">Description</label>
+                    <textarea id="memoryDescriptionInput" rows="4" required placeholder="Share the story behind this memory"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Upload Photo</label>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">📷</div>
+                        <p>Click to upload or drag and drop</p>
+                        <p class="upload-hint">JPG, PNG, GIF (Max 10MB)</p>
+                        <input type="file" id="memoryFile" accept="image/*" hidden>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Share Memory</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GenLink</h4>
+                    <p>Two Generations, One Purpose — Learning, Sharing, and Growing Together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="reels.html">Story Reels</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="memory-wall.html">Memory Wall</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="memory-wall.js"></script>
+    <script src="dark-mode.js"></script>
+    <script src="color-blindness.js"></script>
+    <script src="translations.js"></script>
+</body>
+</html>

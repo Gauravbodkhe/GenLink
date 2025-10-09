@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joint Projects - GenLink</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="profile-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <span class="logo-text">GenLink</span>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="matching.html">Find Matches</a></li>
+                    <li><a href="stories.html">Stories</a></li>
+                    <li><a href="projects.html" class="active">Projects</a></li>
+                    <li><a href="chat.html">Messages</a></li>
+                    <li><a href="#" onclick="logout()" class="btn-login">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Projects Hero -->
+    <section class="stories-hero">
+        <div class="container">
+            <h1>Joint Project Collaboration</h1>
+            <p>Co-create meaningful projects across generations - from family trees to community initiatives</p>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="stories-filters">
+                <h2>Browse Projects</h2>
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="projectTypeFilter">Project Type</label>
+                        <select id="projectTypeFilter" onchange="filterProjects()">
+                            <option value="all">All Types</option>
+                            <option value="family-tree">Family Tree</option>
+                            <option value="community">Community Project</option>
+                            <option value="book">Book/Memoir</option>
+                            <option value="digital-archive">Digital Archive</option>
+                            <option value="art">Art & Craft</option>
+                            <option value="education">Educational</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="statusFilter">Status</label>
+                        <select id="statusFilter" onchange="filterProjects()">
+                            <option value="all">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="planning">Planning</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="projectsGrid" class="projects-grid">
+                <!-- Projects will be loaded here -->
+            </div>
+
+            <div class="upload-story-section">
+                <h2>Start a New Project</h2>
+                <p>Have an idea for a cross-generational collaboration? Create a project and invite others to join!</p>
+                <button class="btn btn-primary" onclick="openCreateProjectModal()">
+                    <span class="btn-icon">🎨</span>
+                    Create New Project
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Project Modal -->
+    <div id="createProjectModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>Create a New Project</h2>
+            <form id="createProjectForm" class="join-form">
+                <div class="form-group">
+                    <label for="projectTitle">Project Title</label>
+                    <input type="text" id="projectTitle" name="projectTitle" required placeholder="Give your project a name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectType">Project Type</label>
+                    <select id="projectType" name="projectType" required>
+                        <option value="">Select a type</option>
+                        <option value="family-tree">Family Tree</option>
+                        <option value="community">Community Project</option>
+                        <option value="book">Book/Memoir</option>
+                        <option value="digital-archive">Digital Archive</option>
+                        <option value="art">Art & Craft</option>
+                        <option value="education">Educational</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="projectDescription">Project Description</label>
+                    <textarea id="projectDescription" name="projectDescription" rows="6" required placeholder="Describe your project and what you hope to achieve..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lookingFor">Looking For</label>
+                    <textarea id="lookingFor" name="lookingFor" rows="3" placeholder="What skills or help are you looking for? (e.g., tech support, storytelling, design)"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Create Project</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="projectDetail">
+                <!-- Project details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GenLink</h4>
+                    <p>Two Generations, One Purpose — Learning, Sharing, and Growing Together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="stories.html">Stories</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: hello@genlink.com</li>
+                        <li>Phone: (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="projects.js"></script>
+</body>
+</html>

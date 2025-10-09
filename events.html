@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events Calendar - GenLink</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="events.css">
+    <link rel="stylesheet" href="color-blindness.css">
+    <link rel="stylesheet" href="language.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <span class="logo-text">GenLink</span>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="reels.html" data-i18n="nav_story_reels">Story Reels</a></li>
+                    <li><a href="events.html" class="active" data-i18n="nav_events">Events</a></li>
+                    <li><a href="memory-wall.html" data-i18n="nav_memory_wall">Memory Wall</a></li>
+                    <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="nav-language-selector">
+                        <button class="nav-language-btn" onclick="toggleLanguageDropdown()" aria-label="Change language">
+                            <span class="language-icon">🌐</span>
+                            <span class="language-current" id="currentLang">English</span>
+                        </button>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <button class="language-option active" onclick="changeLanguage('en')" data-lang="en">
+                                <span class="lang-flag">🇬🇧</span>
+                                <span>English</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('hi')" data-lang="hi">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>हिंदी (Hindi)</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('mr')" data-lang="mr">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>मराठी (Marathi)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="events-hero">
+        <div class="container">
+            <h1>📆 Virtual Events Calendar</h1>
+            <p>Join storytelling nights, tech workshops, and life skill sessions</p>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section class="calendar-section">
+        <div class="container">
+            <div class="calendar-controls">
+                <button class="calendar-nav-btn" onclick="changeMonth(-1)">❮</button>
+                <h2 id="currentMonth">January 2025</h2>
+                <button class="calendar-nav-btn" onclick="changeMonth(1)">❯</button>
+            </div>
+            
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Calendar will be generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="upcoming-events">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Upcoming Events</h2>
+                <div class="event-filters">
+                    <button class="event-filter-btn active" data-filter="all">All Events</button>
+                    <button class="event-filter-btn" data-filter="workshop">Workshops</button>
+                    <button class="event-filter-btn" data-filter="storytelling">Storytelling</button>
+                    <button class="event-filter-btn" data-filter="social">Social</button>
+                    <button class="event-filter-btn" data-filter="learning">Learning</button>
+                </div>
+            </div>
+            
+            <div class="events-list" id="eventsList">
+                <!-- Events will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Event Button -->
+    <button class="fab-btn" onclick="openCreateEventModal()">
+        <span class="fab-icon">➕</span>
+        <span class="fab-text">Create Event</span>
+    </button>
+
+    <!-- Event Details Modal -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content event-modal-content">
+            <span class="modal-close" onclick="closeEventModal()">&times;</span>
+            <div class="event-modal-header" id="eventModalHeader">
+                <!-- Event header will be inserted here -->
+            </div>
+            <div class="event-modal-body" id="eventModalBody">
+                <!-- Event details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Event Modal -->
+    <div id="createEventModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeCreateEventModal()">&times;</span>
+            <h2>Create New Event</h2>
+            <form id="createEventForm" class="event-form">
+                <div class="form-group">
+                    <label for="eventTitle">Event Title</label>
+                    <input type="text" id="eventTitle" required placeholder="e.g., Digital Literacy Workshop">
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventType">Event Type</label>
+                    <select id="eventType" required>
+                        <option value="workshop">Workshop</option>
+                        <option value="storytelling">Storytelling Night</option>
+                        <option value="social">Social Gathering</option>
+                        <option value="learning">Learning Circle</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="eventDate">Date</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Time</label>
+                        <input type="time" id="eventTime" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventDuration">Duration (minutes)</label>
+                    <input type="number" id="eventDuration" required placeholder="60" min="15" max="240">
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" rows="4" required placeholder="Describe what participants will learn or experience"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="eventCapacity">Maximum Participants</label>
+                    <input type="number" id="eventCapacity" required placeholder="20" min="2" max="100">
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="eventRecording">
+                        This event will be recorded
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Create Event</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GenLink</h4>
+                    <p>Two Generations, One Purpose — Learning, Sharing, and Growing Together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="reels.html">Story Reels</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="memory-wall.html">Memory Wall</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="events.js"></script>
+    <script src="dark-mode.js"></script>
+    <script src="color-blindness.js"></script>
+    <script src="translations.js"></script>
+</body>
+</html>

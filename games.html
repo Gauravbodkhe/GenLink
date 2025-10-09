@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - GenLink</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="games.css">
+    <link rel="stylesheet" href="color-blindness.css">
+    <link rel="stylesheet" href="language.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <span class="logo-text">GenLink</span>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="games.html" class="active">Games</a></li>
+                    <li><a href="reels.html" data-i18n="nav_story_reels">Story Reels</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="nav-language-selector">
+                        <button class="nav-language-btn" onclick="toggleLanguageDropdown()" aria-label="Change language">
+                            <span class="language-icon">🌐</span>
+                            <span class="language-current" id="currentLang">English</span>
+                        </button>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <button class="language-option active" onclick="changeLanguage('en')" data-lang="en">
+                                <span class="lang-flag">🇬🇧</span>
+                                <span>English</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('hi')" data-lang="hi">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>हिंदी (Hindi)</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('mr')" data-lang="mr">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>मराठी (Marathi)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="games-hero">
+        <div class="container">
+            <h1>🎮 Brain Games & Activities</h1>
+            <p>Fun and engaging games designed for seniors to keep the mind sharp and active</p>
+        </div>
+    </section>
+
+    <!-- Games Grid -->
+    <section class="games-section">
+        <div class="container">
+            <div class="games-categories">
+                <button class="category-btn active" data-category="all">All Games</button>
+                <button class="category-btn" data-category="memory">Memory</button>
+                <button class="category-btn" data-category="puzzle">Puzzle</button>
+                <button class="category-btn" data-category="word">Word</button>
+                <button class="category-btn" data-category="card">Card</button>
+            </div>
+
+            <div class="games-grid">
+                <!-- Memory Match Game -->
+                <div class="game-card" data-category="memory">
+                    <div class="game-icon">🧠</div>
+                    <h3>Memory Match</h3>
+                    <p>Match pairs of cards to improve memory and concentration</p>
+                    <div class="game-stats">
+                        <span>⭐ Easy</span>
+                        <span>⏱️ 5-10 min</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('memory-match')">Play Now</button>
+                </div>
+
+                <!-- Word Search Game -->
+                <div class="game-card" data-category="word">
+                    <div class="game-icon">🔤</div>
+                    <h3>Word Search</h3>
+                    <p>Find hidden words in a grid to enhance vocabulary</p>
+                    <div class="game-stats">
+                        <span>⭐ Easy</span>
+                        <span>⏱️ 10-15 min</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('word-search')">Play Now</button>
+                </div>
+
+                <!-- Jigsaw Puzzle -->
+                <div class="game-card" data-category="puzzle">
+                    <div class="game-icon">🧩</div>
+                    <h3>Jigsaw Puzzle</h3>
+                    <p>Piece together beautiful images at your own pace</p>
+                    <div class="game-stats">
+                        <span>⭐ Medium</span>
+                        <span>⏱️ 15-20 min</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('jigsaw')">Play Now</button>
+                </div>
+
+                <!-- Number Sequence -->
+                <div class="game-card" data-category="puzzle">
+                    <div class="game-icon">🔢</div>
+                    <h3>Number Sequence</h3>
+                    <p>Arrange numbers in order to boost logical thinking</p>
+                    <div class="game-stats">
+                        <span>⭐ Easy</span>
+                        <span>⏱️ 5 min</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('number-sequence')">Play Now</button>
+                </div>
+
+                <!-- Solitaire -->
+                <div class="game-card" data-category="card">
+                    <div class="game-icon">🃏</div>
+                    <h3>Solitaire</h3>
+                    <p>Classic card game for relaxation and strategy</p>
+                    <div class="game-stats">
+                        <span>⭐ Medium</span>
+                        <span>⏱️ 10-15 min</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('solitaire')">Play Now</button>
+                </div>
+
+                <!-- Pattern Recognition -->
+                <div class="game-card" data-category="puzzle">
+                    <div class="game-icon">🎨</div>
+                    <h3>Pattern Match</h3>
+                    <p>Identify and match patterns to improve visual skills</p>
+                    <div class="game-stats">
+                        <span>⭐ Easy</span>
+                        <span>⏱️ 5-10 min</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('pattern-match')">Play Now</button>
+                </div>
+
+                <!-- Crossword -->
+                <div class="game-card" data-category="word">
+                    <div class="game-icon">📝</div>
+                    <h3>Simple Crossword</h3>
+                    <p>Fill in words based on clues to exercise your brain</p>
+                    <div class="game-stats">
+                        <span>⭐ Medium</span>
+                        <span>⏱️ 15-20 min</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('crossword')">Play Now</button>
+                </div>
+
+                <!-- Color Match -->
+                <div class="game-card" data-category="memory">
+                    <div class="game-icon">🌈</div>
+                    <h3>Color Memory</h3>
+                    <p>Remember and match color sequences</p>
+                    <div class="game-stats">
+                        <span>⭐ Easy</span>
+                        <span>⏱️ 5 min</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openGame('color-memory')">Play Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Modal -->
+    <div id="gameModal" class="game-modal">
+        <div class="game-modal-content">
+            <button class="game-close" onclick="closeGame()">&times;</button>
+            <div class="game-container" id="gameContainer">
+                <!-- Game will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2 class="section-title">Benefits of Brain Games</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🧠</div>
+                    <h3>Improve Memory</h3>
+                    <p>Regular gameplay helps maintain and improve memory function</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Mental Agility</h3>
+                    <p>Keep your mind sharp and quick with daily challenges</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">😊</div>
+                    <h3>Reduce Stress</h3>
+                    <p>Enjoy relaxing activities that reduce anxiety and stress</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Better Focus</h3>
+                    <p>Enhance concentration and attention span through practice</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GenLink</h4>
+                    <p>Two Generations, One Purpose — Learning, Sharing, and Growing Together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="games.html">Games</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="games.js"></script>
+    <script src="dark-mode.js"></script>
+    <script src="color-blindness.js"></script>
+    <script src="translations.js"></script>
+</body>
+</html>

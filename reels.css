@@ -1,0 +1,445 @@
+/* Story Reels Styles */
+
+.reels-hero {
+    background: linear-gradient(135deg, #FFA726 0%, #FF7043 50%, #F4511E 100%);
+    color: white;
+    padding: 4rem 0 3rem;
+    text-align: center;
+}
+
+.reels-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.reels-hero p {
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+.reels-section {
+    padding: 3rem 0;
+    background: linear-gradient(to bottom, #FFF8E1 0%, #FFFFFF 100%);
+}
+
+.reels-filters {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.filter-btn {
+    padding: 0.75rem 1.5rem;
+    border: 2px solid #FFA726;
+    background: white;
+    color: #FFA726;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 167, 38, 0.3);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #FFA726, #FF7043);
+    color: white;
+    border-color: #FF7043;
+}
+
+.reels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.reel-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.reel-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.reel-thumbnail {
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.reel-thumbnail::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+}
+
+.reel-play-icon {
+    font-size: 4rem;
+    color: white;
+    z-index: 1;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.9;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+.reel-card-info {
+    padding: 1rem;
+}
+
+.reel-card-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.reel-card-author-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFA726, #FF7043);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.reel-card-author-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #2C3E50;
+}
+
+.reel-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2C3E50;
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+}
+
+.reel-card-stats {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: #6C757D;
+}
+
+.reel-type-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 2;
+}
+
+/* Reel Modal */
+.reel-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+}
+
+.reel-modal.active {
+    display: flex;
+}
+
+.reel-modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+    height: 90vh;
+    background: #1a1a1a;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.reel-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.reel-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.reel-navigation {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+    z-index: 9;
+    pointer-events: none;
+}
+
+.reel-nav-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: all;
+    transition: all 0.3s ease;
+}
+
+.reel-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.reel-player {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.reel-video-container {
+    flex: 1;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.reel-video-container video,
+.reel-video-container audio {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.reel-placeholder {
+    text-align: center;
+    color: white;
+    padding: 2rem;
+}
+
+.reel-placeholder-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+}
+
+.reel-info {
+    background: #1a1a1a;
+    padding: 1.5rem;
+    color: white;
+}
+
+.reel-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.reel-author-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFA726, #FF7043);
+}
+
+.reel-author h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.reel-author p {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.reel-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #ddd;
+    margin-bottom: 1rem;
+}
+
+.reel-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.reel-action-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.75rem;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.reel-action-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.reel-action-btn .icon {
+    font-size: 1.2rem;
+}
+
+/* FAB Button */
+.fab-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: linear-gradient(135deg, #FFA726, #FF7043);
+    color: white;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(255, 167, 38, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.fab-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 24px rgba(255, 167, 38, 0.5);
+}
+
+.fab-icon {
+    font-size: 1.5rem;
+}
+
+/* Upload Form */
+.upload-form {
+    max-width: 500px;
+}
+
+.upload-area {
+    border: 2px dashed #FFA726;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #FFF8E1;
+}
+
+.upload-area:hover {
+    background: #FFE0B2;
+    border-color: #FF7043;
+}
+
+.upload-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.upload-hint {
+    font-size: 0.85rem;
+    color: #6C757D;
+    margin-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .reels-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .reels-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1rem;
+    }
+    
+    .reel-thumbnail {
+        height: 280px;
+    }
+    
+    .reel-modal-content {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+    }
+    
+    .fab-btn {
+        bottom: 1rem;
+        right: 1rem;
+    }
+    
+    .fab-text {
+        display: none;
+    }
+}

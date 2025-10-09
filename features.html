@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Features - GenLink</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="ui-enhancements.css">
+    <link rel="stylesheet" href="color-blindness.css">
+    <link rel="stylesheet" href="language.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <span class="logo-text">GenLink</span>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="features.html" class="active">Features</a></li>
+                    <li><a href="games.html">Games</a></li>
+                    <li><a href="reels.html" data-i18n="nav_story_reels">Story Reels</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="nav-language-selector">
+                        <button class="nav-language-btn" onclick="toggleLanguageDropdown()" aria-label="Change language">
+                            <span class="language-icon">🌐</span>
+                            <span class="language-current" id="currentLang">English</span>
+                        </button>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <button class="language-option active" onclick="changeLanguage('en')" data-lang="en">
+                                <span class="lang-flag">🇬🇧</span>
+                                <span>English</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('hi')" data-lang="hi">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>हिंदी (Hindi)</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('mr')" data-lang="mr">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>मराठी (Marathi)</span>
+                            </button>
+                        </div>
+                    </div>
+                    <a href="#" class="btn-login" data-i18n="nav_login">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Features Hero Section -->
+    <section class="features-hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title">Discover Our Unique Features</h1>
+                <p class="hero-subtitle">Connecting generations through innovative programs and meaningful experiences</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">24+</span>
+                        <span class="stat-label">Unique Features</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Categories</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Features Section -->
+    <section class="main-features">
+        <div class="container">
+            <!-- Feature Categories -->
+            <div class="feature-categories">
+                <button class="category-filter active" data-category="all">✨ All Features</button>
+                <button class="category-filter" data-category="connection">🤝 Connection</button>
+                <button class="category-filter" data-category="learning">📚 Learning</button>
+                <button class="category-filter" data-category="wellness">💚 Wellness</button>
+                <button class="category-filter" data-category="creative">🎨 Creative</button>
+                <button class="category-filter" data-category="community">🌟 Community</button>
+            </div>
+
+            <div class="features-grid">
+                <!-- Connection Features -->
+                <div class="feature-card" data-category="connection">
+                    <div class="feature-icon">🤝</div>
+                    <div class="feature-badge">Popular</div>
+                    <h3>Mutual Mentorship Exchange</h3>
+                    <p>Life wisdom meets digital learning. Seniors share experiences while youth provide tech support.</p>
+                    <div class="feature-stats">
+                        <span>👥 500+ Pairs</span>
+                        <span>⭐ 4.9/5</span>
+                    </div>
+                    <a href="matching.html" class="feature-link">Explore Mentors →</a>
+                </div>
+
+                <div class="feature-card" data-category="connection">
+                    <div class="feature-icon">👴</div>
+                    <div class="feature-badge">Heartwarming</div>
+                    <h3>Grandparent-on-Demand</h3>
+                    <p>Virtual grandparent connections for orphans or lonely youth seeking mentorship, guidance, and care.</p>
+                    <div class="feature-stats">
+                        <span>👥 200+ Connections</span>
+                        <span>❤️ 98% Satisfaction</span>
+                    </div>
+                    <a href="matching.html?type=grandparent" class="feature-link">Connect Now →</a>
+                </div>
+
+                <div class="feature-card" data-category="connection">
+                    <div class="feature-icon">🌾</div>
+                    <h3>Rural–Urban Connect</h3>
+                    <p>Knowledge exchange between rural elders and urban youth, sharing local crafts, traditions, and innovation ideas.</p>
+                    <div class="feature-stats">
+                        <span>🌍 15 States</span>
+                        <span>🎨 50+ Skills</span>
+                    </div>
+                    <a href="matching.html?type=rural-urban" class="feature-link">Bridge the Gap →</a>
+                </div>
+
+                <div class="feature-card" data-category="connection">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Global Connect Mode</h3>
+                    <p>Connect with users worldwide to share traditions, languages, and cultural diversity across borders.</p>
+                    <div class="feature-stats">
+                        <span>🌎 30+ Countries</span>
+                        <span>🗣️ 20+ Languages</span>
+                    </div>
+                    <a href="dashboard.html" class="feature-link">Go Global →</a>
+                </div>
+
+                <!-- Wellness Features -->
+                <div class="feature-card" data-category="wellness">
+                    <div class="feature-icon">❤️</div>
+                    <div class="feature-badge">Essential</div>
+                    <h3>Emotional Wellbeing Matching</h3>
+                    <p>Smart pairing for companionship and mental health support. Find someone who understands and cares.</p>
+                    <div class="feature-stats">
+                        <span>💚 95% Feel Better</span>
+                        <span>🤗 24/7 Support</span>
+                    </div>
+                    <a href="matching.html" class="feature-link">Find Companion →</a>
+                </div>
+
+                <div class="feature-card" data-category="wellness">
+                    <div class="feature-icon">🌤️</div>
+                    <h3>Mood Check-in</h3>
+                    <p>Daily emotional wellness check. Connect seniors needing support with caring youth instantly.</p>
+                    <div class="feature-stats">
+                        <span>📊 Daily Tracking</span>
+                        <span>🔔 Smart Alerts</span>
+                    </div>
+                    <a href="dashboard.html" class="feature-link">Check In →</a>
+                </div>
+
+                <div class="feature-card" data-category="wellness">
+                    <div class="feature-icon">🧘</div>
+                    <h3>Mindfulness Together</h3>
+                    <p>Guided meditation sessions, breathing exercises, and wellness activities designed for all ages.</p>
+                    <div class="feature-stats">
+                        <span>🕉️ 100+ Sessions</span>
+                        <span>⏱️ 5-30 min</span>
+                    </div>
+                    <a href="wellness.html" class="feature-link">Start Session →</a>
+                </div>
+
+                <div class="feature-card" data-category="wellness">
+                    <div class="feature-icon">🏃</div>
+                    <h3>Fitness Buddy Program</h3>
+                    <p>Age-appropriate exercise challenges, walking groups, and health tracking with your cross-gen partner.</p>
+                    <div class="feature-stats">
+                        <span>💪 Daily Goals</span>
+                        <span>🏆 Challenges</span>
+                    </div>
+                    <a href="fitness.html" class="feature-link">Get Active →</a>
+                </div>
+
+                <!-- Learning Features -->
+                <div class="feature-card" data-category="learning">
+                    <div class="feature-icon">🎓</div>
+                    <div class="feature-badge">New</div>
+                    <h3>Learning Circles</h3>
+                    <p>Group-based sessions: Social Media 101, Life Lessons Cafe, Traditional Skills, and more.</p>
+                    <div class="feature-stats">
+                        <span>📚 50+ Topics</span>
+                        <span>👥 8-12 People</span>
+                    </div>
+                    <a href="dashboard.html" class="feature-link">Join Circle →</a>
+                </div>
+
+                <div class="feature-card" data-category="learning">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Skill Tree Dashboard</h3>
+                    <p>Visual progress tracker showing skills shared and learned. Gamified learning experience with levels.</p>
+                    <div class="feature-stats">
+                        <span>📈 Track Progress</span>
+                        <span>🎮 Gamified</span>
+                    </div>
+                    <a href="dashboard.html" class="feature-link">View Progress →</a>
+                </div>
+
+                <div class="feature-card" data-category="learning">
+                    <div class="feature-icon">💻</div>
+                    <h3>Tech Tutoring Sessions</h3>
+                    <p>One-on-one digital literacy classes: smartphones, apps, online safety, video calls, and more.</p>
+                    <div class="feature-stats">
+                        <span>📱 30+ Topics</span>
+                        <span>⏰ Flexible Times</span>
+                    </div>
+                    <a href="tutoring.html" class="feature-link">Book Session →</a>
+                </div>
+
+                <div class="feature-card" data-category="learning">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Traditional Skills Academy</h3>
+                    <p>Learn cooking, gardening, crafts, sewing, woodworking, and other timeless skills from experts.</p>
+                    <div class="feature-stats">
+                        <span>🛠️ 40+ Skills</span>
+                        <span>📹 Video Lessons</span>
+                    </div>
+                    <a href="skills.html" class="feature-link">Start Learning →</a>
+                </div>
+
+                <div class="feature-card" data-category="learning">
+                    <div class="feature-icon">🗣️</div>
+                    <h3>Language Exchange</h3>
+                    <p>Practice languages together. Seniors teach regional dialects while learning modern slang from youth.</p>
+                    <div class="feature-stats">
+                        <span>🌍 25+ Languages</span>
+                        <span>💬 Daily Practice</span>
+                    </div>
+                    <a href="language.html" class="feature-link">Exchange Now →</a>
+                </div>
+
+                <!-- Creative Features -->
+                <div class="feature-card" data-category="creative">
+                    <div class="feature-icon">📚</div>
+                    <div class="feature-badge">Trending</div>
+                    <h3>Cultural Storytelling Hub</h3>
+                    <p>Stories, traditions, and life lessons preserved for future generations through audio and video.</p>
+                    <div class="feature-stats">
+                        <span>📖 1000+ Stories</span>
+                        <span>🎙️ Audio/Video</span>
+                    </div>
+                    <a href="stories.html" class="feature-link">Browse Stories →</a>
+                </div>
+
+                <div class="feature-card" data-category="creative">
+                    <div class="feature-icon">🪞</div>
+                    <h3>Generational Story Reels</h3>
+                    <p>Short video/audio clips of seniors sharing memories, quotes, and life tips. Youth can respond or remix.</p>
+                    <div class="feature-stats">
+                        <span>🎬 500+ Reels</span>
+                        <span>👀 10K+ Views</span>
+                    </div>
+                    <a href="reels.html" class="feature-link">Watch Reels →</a>
+                </div>
+
+                <div class="feature-card" data-category="creative">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Joint Project Collaboration</h3>
+                    <p>Co-create community projects, books, family trees, or digital archives together across generations.</p>
+                    <div class="feature-stats">
+                        <span>📂 200+ Projects</span>
+                        <span>🤝 Collaborative</span>
+                    </div>
+                    <a href="projects.html" class="feature-link">View Projects →</a>
+                </div>
+
+                <div class="feature-card" data-category="creative">
+                    <div class="feature-icon">📸</div>
+                    <h3>Memory Wall</h3>
+                    <p>Shared gallery of activities and projects done together. Visual and emotional connection preserved forever.</p>
+                    <div class="feature-stats">
+                        <span>🖼️ 5000+ Photos</span>
+                        <span>💝 Shared Albums</span>
+                    </div>
+                    <a href="memory-wall.html" class="feature-link">View Memories →</a>
+                </div>
+
+                <div class="feature-card" data-category="creative">
+                    <div class="feature-icon">🎵</div>
+                    <h3>Music & Arts Exchange</h3>
+                    <p>Share favorite songs, learn instruments, create art together, and discover each other's creative side.</p>
+                    <div class="feature-stats">
+                        <span>🎼 Music Library</span>
+                        <span>🎨 Art Gallery</span>
+                    </div>
+                    <a href="arts.html" class="feature-link">Get Creative →</a>
+                </div>
+
+                <!-- Community Features -->
+                <div class="feature-card" data-category="community">
+                    <div class="feature-icon">📆</div>
+                    <h3>Virtual Events Calendar</h3>
+                    <p>Join storytelling nights, tech workshops, and life skill sessions with the community.</p>
+                    <div class="feature-stats">
+                        <span>📅 Weekly Events</span>
+                        <span>🎉 100+ Attendees</span>
+                    </div>
+                    <a href="events.html" class="feature-link">Browse Events →</a>
+                </div>
+
+                <div class="feature-card" data-category="community">
+                    <div class="feature-icon">🕊️</div>
+                    <h3>Kindness Badges</h3>
+                    <p>Earn rewards for helping others: Digital Helper, Storyteller, Empathy Star, and more achievements.</p>
+                    <div class="feature-stats">
+                        <span>🏅 25+ Badges</span>
+                        <span>🎖️ Leaderboard</span>
+                    </div>
+                    <a href="dashboard.html" class="feature-link">Earn Badges →</a>
+                </div>
+
+                <div class="feature-card" data-category="community">
+                    <div class="feature-icon">💬</div>
+                    <h3>Voice Message Chat</h3>
+                    <p>Seniors can record audio messages instead of typing. Accessibility meets warmth in every conversation.</p>
+                    <div class="feature-stats">
+                        <span>🎙️ Easy Recording</span>
+                        <span>♿ Accessible</span>
+                    </div>
+                    <a href="dashboard.html" class="feature-link">Try Voice Chat →</a>
+                </div>
+
+                <div class="feature-card" data-category="community">
+                    <div class="feature-icon">🎁</div>
+                    <h3>Gift & Surprise Exchange</h3>
+                    <p>Send virtual gifts, handwritten letters, care packages, and surprise your cross-gen friend.</p>
+                    <div class="feature-stats">
+                        <span>💌 Digital Cards</span>
+                        <span>📦 Care Packages</span>
+                    </div>
+                    <a href="gifts.html" class="feature-link">Send Gift →</a>
+                </div>
+
+                <div class="feature-card" data-category="community">
+                    <div class="feature-icon">🍳</div>
+                    <h3>Recipe Sharing Kitchen</h3>
+                    <p>Exchange family recipes, cook together via video, and preserve culinary traditions across generations.</p>
+                    <div class="feature-stats">
+                        <span>🥘 800+ Recipes</span>
+                        <span>👨‍🍳 Cook-Alongs</span>
+                    </div>
+                    <a href="recipes.html" class="feature-link">Share Recipes →</a>
+                </div>
+
+                <div class="feature-card" data-category="community">
+                    <div class="feature-icon">🌳</div>
+                    <h3>Family Tree Builder</h3>
+                    <p>Create digital family trees together, document family history, and preserve genealogy for future generations.</p>
+                    <div class="feature-stats">
+                        <span>🌲 Interactive Trees</span>
+                        <span>📜 History Archive</span>
+                    </div>
+                    <a href="family-tree.html" class="feature-link">Build Tree →</a>
+                </div>
+
+                <div class="feature-card" data-category="community">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Intergenerational Games</h3>
+                    <p>Play memory games, puzzles, trivia, and brain teasers designed for cross-generational fun and bonding.</p>
+                    <div class="feature-stats">
+                        <span>🎯 15+ Games</span>
+                        <span>🏆 Multiplayer</span>
+                    </div>
+                    <a href="games.html" class="feature-link">Play Games →</a>
+                </div>
+
+                <div class="feature-card" data-category="community">
+                    <div class="feature-icon">📖</div>
+                    <h3>Book Club Together</h3>
+                    <p>Read and discuss books across generations. Monthly picks, audio books, and group discussions.</p>
+                    <div class="feature-stats">
+                        <span>📚 Monthly Picks</span>
+                        <span>💭 Discussions</span>
+                    </div>
+                    <a href="bookclub.html" class="feature-link">Join Club →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Experience These Features?</h2>
+            <p>Join our growing community today and unlock all these amazing features.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="openJoinModal('senior')">Join as a Senior</button>
+                <button class="btn btn-secondary" onclick="openJoinModal('youth')">Join as a Youth</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GenLink</h4>
+                    <p>Two Generations, One Purpose — Learning, Sharing, and Growing Together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="games.html">Games</a></li>
+                        <li><a href="events.html">Events</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Email: hello@genlink.com</li>
+                        <li>Phone: (555) 123-4567</li>
+                        <li>Support: support@genlink.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenLink. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Join Modal -->
+    <div id="joinModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2 id="modalTitle">Join GenLink</h2>
+            <form id="joinForm" class="join-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interests">Your Interests (comma separated)</label>
+                    <textarea id="interests" name="interests" rows="3" placeholder="e.g., Cooking, Technology, Gardening, History"></textarea>
+                </div>
+                
+                <div class="form-group" id="seniorSkillsGroup" style="display: none;">
+                    <label for="seniorSkills">Skills You'd Like to Share</label>
+                    <textarea id="seniorSkills" name="seniorSkills" rows="3" placeholder="e.g., Traditional cooking, Storytelling, Career advice"></textarea>
+                </div>
+                
+                <div class="form-group" id="youthSkillsGroup" style="display: none;">
+                    <label for="youthSkills">Tech Skills You Can Help With</label>
+                    <textarea id="youthSkills" name="youthSkills" rows="3" placeholder="e.g., Smartphone basics, Social media, Video calling"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bio">Tell Us About Yourself</label>
+                    <textarea id="bio" name="bio" rows="4" placeholder="Share a bit about yourself and what you hope to gain from this experience"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Create Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script src="dark-mode.js"></script>
+    <script src="color-blindness.js"></script>
+    <script src="translations.js"></script>
+</body>
+</html>

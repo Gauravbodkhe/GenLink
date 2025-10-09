@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Reels - GenLink</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="reels.css">
+    <link rel="stylesheet" href="color-blindness.css">
+    <link rel="stylesheet" href="language.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <span class="logo-icon">🔗</span>
+                    <span class="logo-text">GenLink</span>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-links">
+                    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+                    <li><a href="reels.html" class="active" data-i18n="nav_story_reels">Story Reels</a></li>
+                    <li><a href="events.html" data-i18n="nav_events">Events</a></li>
+                    <li><a href="memory-wall.html" data-i18n="nav_memory_wall">Memory Wall</a></li>
+                    <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="nav-language-selector">
+                        <button class="nav-language-btn" onclick="toggleLanguageDropdown()" aria-label="Change language">
+                            <span class="language-icon">🌐</span>
+                            <span class="language-current" id="currentLang">English</span>
+                        </button>
+                        <div class="language-dropdown" id="languageDropdown">
+                            <button class="language-option active" onclick="changeLanguage('en')" data-lang="en">
+                                <span class="lang-flag">🇬🇧</span>
+                                <span>English</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('hi')" data-lang="hi">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>हिंदी (Hindi)</span>
+                            </button>
+                            <button class="language-option" onclick="changeLanguage('mr')" data-lang="mr">
+                                <span class="lang-flag">🇮🇳</span>
+                                <span>मराठी (Marathi)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="reels-hero">
+        <div class="container">
+            <h1>🪞 Generational Story Reels</h1>
+            <p>Short video and audio clips of seniors sharing memories, quotes, and life tips</p>
+        </div>
+    </section>
+
+    <!-- Reels Grid -->
+    <section class="reels-section">
+        <div class="container">
+            <div class="reels-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="memory">Memories</button>
+                <button class="filter-btn" data-filter="wisdom">Wisdom</button>
+                <button class="filter-btn" data-filter="skill">Skills</button>
+                <button class="filter-btn" data-filter="humor">Humor</button>
+            </div>
+
+            <div class="reels-grid" id="reelsGrid">
+                <!-- Reels will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reel Modal -->
+    <div id="reelModal" class="reel-modal">
+        <div class="reel-modal-content">
+            <button class="reel-close">&times;</button>
+            <div class="reel-navigation">
+                <button class="reel-nav-btn prev" onclick="navigateReel(-1)">❮</button>
+                <button class="reel-nav-btn next" onclick="navigateReel(1)">❯</button>
+            </div>
+            <div class="reel-player">
+                <div class="reel-video-container" id="reelVideoContainer">
+                    <!-- Video/Audio player will be inserted here -->
+                </div>
+                <div class="reel-info">
+                    <div class="reel-author">
+                        <img id="reelAuthorImg" src="" alt="Author" class="reel-author-img">
+                        <div>
+                            <h3 id="reelAuthorName"></h3>
+                            <p id="reelAuthorAge"></p>
+                        </div>
+                    </div>
+                    <p id="reelDescription" class="reel-description"></p>
+                    <div class="reel-actions">
+                        <button class="reel-action-btn" onclick="likeReel()">
+                            <span class="icon">❤️</span>
+                            <span id="reelLikes">0</span>
+                        </button>
+                        <button class="reel-action-btn" onclick="shareReel()">
+                            <span class="icon">📤</span>
+                            Share
+                        </button>
+                        <button class="reel-action-btn" onclick="remixReel()">
+                            <span class="icon">🎬</span>
+                            Remix
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Reel Button -->
+    <button class="fab-btn" onclick="openUploadModal()">
+        <span class="fab-icon">➕</span>
+        <span class="fab-text">Share Your Story</span>
+    </button>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeUploadModal()">&times;</span>
+            <h2>Share Your Story Reel</h2>
+            <form id="uploadReelForm" class="upload-form">
+                <div class="form-group">
+                    <label for="reelTitle">Title</label>
+                    <input type="text" id="reelTitle" required placeholder="Give your story a title">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reelType">Story Type</label>
+                    <select id="reelType" required>
+                        <option value="memory">Memory</option>
+                        <option value="wisdom">Wisdom</option>
+                        <option value="skill">Life Skill</option>
+                        <option value="humor">Humor</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reelDescription">Description</label>
+                    <textarea id="reelDescription" rows="3" required placeholder="Brief description of your story"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Upload Video/Audio (Max 60 seconds)</label>
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-icon">🎥</div>
+                        <p>Click to upload or drag and drop</p>
+                        <p class="upload-hint">MP4, MOV, MP3 (Max 50MB)</p>
+                        <input type="file" id="reelFile" accept="video/*,audio/*" hidden>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">Share Story Reel</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>GenLink</h4>
+                    <p>Two Generations, One Purpose — Learning, Sharing, and Growing Together.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="reels.html">Story Reels</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="memory-wall.html">Memory Wall</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 GenLink. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="reels.js"></script>
+    <script src="dark-mode.js"></script>
+    <script src="color-blindness.js"></script>
+    <script src="translations.js"></script>
+</body>
+</html>

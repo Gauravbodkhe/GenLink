@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to GenLink - Onboarding</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="onboarding.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Onboarding Wizard -->
+    <div class="onboarding-container">
+        <div class="onboarding-progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">Step 1 of 5</div>
+        </div>
+
+        <!-- Step 1: Welcome -->
+        <div class="onboarding-step active" id="step1">
+            <div class="step-content">
+                <div class="step-icon">🔗</div>
+                <h1>Welcome to GenLink!</h1>
+                <p class="step-description">Where wisdom meets innovation. Let's get you started on your journey of connection and learning.</p>
+                <div class="step-image">
+                    <div class="welcome-illustration">
+                        <span style="font-size: 8rem;">🤝</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large" onclick="nextStep()">Get Started →</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Choose Role -->
+        <div class="onboarding-step" id="step2">
+            <div class="step-content">
+                <h2>I am a...</h2>
+                <p class="step-description">Select your role to personalize your experience</p>
+                <div class="role-selection">
+                    <div class="role-card" onclick="selectRole('senior')">
+                        <div class="role-icon">👴👵</div>
+                        <h3>Senior</h3>
+                        <p>Share wisdom, learn technology, and connect with youth</p>
+                        <div class="role-benefits">
+                            <span>✓ Share life experiences</span>
+                            <span>✓ Learn digital skills</span>
+                            <span>✓ Find companionship</span>
+                        </div>
+                    </div>
+                    <div class="role-card" onclick="selectRole('youth')">
+                        <div class="role-icon">👨‍🎓👩‍🎓</div>
+                        <h3>Youth</h3>
+                        <p>Learn from elders, teach technology, and gain wisdom</p>
+                        <div class="role-benefits">
+                            <span>✓ Gain life wisdom</span>
+                            <span>✓ Help with tech</span>
+                            <span>✓ Build connections</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Interests -->
+        <div class="onboarding-step" id="step3">
+            <div class="step-content">
+                <h2>What are you interested in?</h2>
+                <p class="step-description">Select all that apply (minimum 3)</p>
+                <div class="interests-grid">
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">💻</span>
+                        <span>Technology</span>
+                    </div>
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">📚</span>
+                        <span>Storytelling</span>
+                    </div>
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">🍳</span>
+                        <span>Cooking</span>
+                    </div>
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">🎨</span>
+                        <span>Arts & Crafts</span>
+                    </div>
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">🌱</span>
+                        <span>Gardening</span>
+                    </div>
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">📖</span>
+                        <span>History</span>
+                    </div>
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">🎵</span>
+                        <span>Music</span>
+                    </div>
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">🏃</span>
+                        <span>Fitness</span>
+                    </div>
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">🌍</span>
+                        <span>Travel</span>
+                    </div>
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">📷</span>
+                        <span>Photography</span>
+                    </div>
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">🧘</span>
+                        <span>Wellness</span>
+                    </div>
+                    <div class="interest-chip" onclick="toggleInterest(this)">
+                        <span class="interest-icon">🎭</span>
+                        <span>Culture</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large" onclick="nextStep()" id="interestsNextBtn" disabled>Continue →</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Goals -->
+        <div class="onboarding-step" id="step4">
+            <div class="step-content">
+                <h2>What do you hope to achieve?</h2>
+                <p class="step-description">Select your primary goals</p>
+                <div class="goals-list">
+                    <div class="goal-card" onclick="toggleGoal(this)">
+                        <div class="goal-icon">🤝</div>
+                        <div class="goal-content">
+                            <h3>Make Meaningful Connections</h3>
+                            <p>Build lasting friendships across generations</p>
+                        </div>
+                    </div>
+                    <div class="goal-card" onclick="toggleGoal(this)">
+                        <div class="goal-icon">📱</div>
+                        <div class="goal-content">
+                            <h3>Learn Technology</h3>
+                            <p>Master smartphones, social media, and digital tools</p>
+                        </div>
+                    </div>
+                    <div class="goal-card" onclick="toggleGoal(this)">
+                        <div class="goal-icon">💡</div>
+                        <div class="goal-content">
+                            <h3>Gain Life Wisdom</h3>
+                            <p>Learn from experiences and life lessons</p>
+                        </div>
+                    </div>
+                    <div class="goal-card" onclick="toggleGoal(this)">
+                        <div class="goal-icon">❤️</div>
+                        <div class="goal-content">
+                            <h3>Emotional Support</h3>
+                            <p>Find companionship and understanding</p>
+                        </div>
+                    </div>
+                    <div class="goal-card" onclick="toggleGoal(this)">
+                        <div class="goal-icon">🎓</div>
+                        <div class="goal-content">
+                            <h3>Share Knowledge</h3>
+                            <p>Teach skills and pass on traditions</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large" onclick="nextStep()">Continue →</button>
+            </div>
+        </div>
+
+        <!-- Step 5: Complete -->
+        <div class="onboarding-step" id="step5">
+            <div class="step-content">
+                <div class="step-icon success">🎉</div>
+                <h1>You're All Set!</h1>
+                <p class="step-description">Your profile is ready. Let's start connecting!</p>
+                <div class="completion-summary">
+                    <div class="summary-card">
+                        <div class="summary-icon">👤</div>
+                        <div class="summary-content">
+                            <h4>Profile Created</h4>
+                            <p id="roleDisplay">Senior Member</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">🎯</div>
+                        <div class="summary-content">
+                            <h4>Interests Selected</h4>
+                            <p id="interestsCount">5 interests</p>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-icon">✨</div>
+                        <div class="summary-content">
+                            <h4>Goals Set</h4>
+                            <p id="goalsCount">3 goals</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="next-steps">
+                    <h3>What's Next?</h3>
+                    <div class="next-step-item">
+                        <span class="next-step-icon">🔍</span>
+                        <span>Find your first match</span>
+                    </div>
+                    <div class="next-step-item">
+                        <span class="next-step-icon">💬</span>
+                        <span>Start a conversation</span>
+                    </div>
+                    <div class="next-step-item">
+                        <span class="next-step-icon">🌟</span>
+                        <span>Explore features and earn badges</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large" onclick="completeOnboarding()">Go to Dashboard →</button>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="onboarding-navigation">
+            <button class="btn btn-secondary" onclick="prevStep()" id="prevBtn" style="display: none;">← Back</button>
+            <button class="btn btn-text" onclick="skipOnboarding()">Skip for now</button>
+        </div>
+    </div>
+
+    <script src="onboarding.js"></script>
+</body>
+</html>
